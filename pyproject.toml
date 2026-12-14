@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Offline JWT inspection with weak-algorithm and key-confusion findings"
 requires-python = ">=3.10"
 dependencies = []
+license = { text = "MIT" }
 
 [project.scripts]
 jwt-forensics = "jwt_forensics.__main__:main"

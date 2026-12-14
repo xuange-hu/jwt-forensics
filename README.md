@@ -4,6 +4,13 @@
 
 零依赖手写 base64url + JSON，不用 PyJWT——不验签，只做结构检查，避免"验签库替你做决定"。每个 finding 带原始 header/claim 值。
 
+## 安装
+
+```bash
+pip install "git+https://github.com/xuange-hu/jwt-forensics.git"
+jwt-forensics --help  # 装完直接可用；不想装就用 python -m jwt_forensics
+```
+
 ## 3 步跑通
 
 ```bash
