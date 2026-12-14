@@ -15,8 +15,8 @@ jwt-forensics --help  # 装完直接可用；不想装就用 python -m jwt_foren
 
 ```bash
 TOKEN='eyJhbGciOiAibm9uZSJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MX0.'
-python -m jwt_forensics inspect "$TOKEN" --now 2000
-python -m jwt_forensics inspect "$TOKEN" --format json
+python -m jwt_forensics "$TOKEN" --now 2000
+python -m jwt_forensics "$TOKEN" --format json
 ```
 
 真实输出：
@@ -27,7 +27,7 @@ jwt-forensics: eyJhbGciOiAibm9u... -> 2 finding(s)
   payload: {"exp": 1, "sub": "admin"}
   critical JW001: alg=none: signature is absent
   medium   JW010: exp=1 is in the past (now=2000)
-note: scope: offline structural inspection only — signature verification...out of scope
+note: scope: offline structural inspection only — signature verification and key secrecy are out of scope; use a crypto library for those
 ```
 
 ## 为什么不一样
@@ -40,7 +40,7 @@ note: scope: offline structural inspection only — signature verification...out
 ## 验证
 
 ```bash
-PYTHONPATH=src python -m pytest -q -o addopts=
+PYTHONPATH=src python -m pytest -q
 ```
 
 ## 扩展方向
