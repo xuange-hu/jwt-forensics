@@ -1,4 +1,5 @@
 # jwt-forensics
+[![ci](https://github.com/xuange-hu/jwt-forensics/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/jwt-forensics/actions/workflows/ci.yml)
 
 **离线拆解 JWT，静态揪出 alg=none、RS256→HS256 密钥混淆、嵌入 jwk、恶意 kid 等取证信号。**
 
