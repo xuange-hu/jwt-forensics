@@ -75,3 +75,7 @@ def test_cli_two_formats_agree(tmp_path):
     for x in data["findings"]:
         assert x["code"] in txt.stdout
     assert "JW001" in txt.stdout and any(y["code"] == "JW001" for y in data["findings"])
+
+def test_missing_or_invalid_input_exits_two(tmp_path):
+    from jwt_forensics.__main__ import main
+    assert main([str(tmp_path / 'missing-input')]) == 2

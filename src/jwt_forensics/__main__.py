@@ -28,10 +28,14 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     token = args.token
-    if os.path.isfile(token):
-        with open(token, encoding="utf-8") as fh:
-            token = fh.read().strip()
-    report = inspect(token, now=args.now)
+    try:
+        if os.path.isfile(token):
+            with open(token, encoding="utf-8") as fh:
+                token = fh.read().strip()
+        report = inspect(token, now=args.now)
+    except (OSError, ValueError) as exc:
+        print(f"jwt-forensics: error: {exc}", file=sys.stderr)
+        return 2
 
     if args.format == "json":
         print(json.dumps(report.as_dict(), indent=2, ensure_ascii=False))
