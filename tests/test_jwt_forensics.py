@@ -87,6 +87,8 @@ def test_infinite_time_claims_are_reported_not_raised():
     def enc(raw: str) -> str:
         return base64.urlsafe_b64encode(raw.encode()).decode().rstrip("=")
 
-    tok = f"{enc('{\"alg\":\"RS256\"}')}.{enc('{\"sub\":\"u\",\"exp\":1e400,\"nbf\":1e400,\"iat\":1e400}')}.sig"
+    header = enc('{"alg":"RS256"}')
+    payload = enc('{"sub":"u","exp":1e400,"nbf":1e400,"iat":1e400}')
+    tok = header + "." + payload + ".sig"
     report = inspect(tok, now=2000)
     assert any(f.code == "JW010" for f in report.findings)
