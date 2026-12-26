@@ -79,3 +79,14 @@ def test_cli_two_formats_agree(tmp_path):
 def test_missing_or_invalid_input_exits_two(tmp_path):
     from jwt_forensics.__main__ import main
     assert main([str(tmp_path / 'missing-input')]) == 2
+
+
+def test_infinite_time_claims_are_reported_not_raised():
+    # "1e400" is valid JSON syntax; json.loads turns it into float('inf') and
+    # int(inf) raises OverflowError, which must not escape as a traceback.
+    def enc(raw: str) -> str:
+        return base64.urlsafe_b64encode(raw.encode()).decode().rstrip("=")
+
+    tok = f"{enc('{\"alg\":\"RS256\"}')}.{enc('{\"sub\":\"u\",\"exp\":1e400,\"nbf\":1e400,\"iat\":1e400}')}.sig"
+    report = inspect(tok, now=2000)
+    assert any(f.code == "JW010" for f in report.findings)

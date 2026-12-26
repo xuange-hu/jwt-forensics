@@ -81,7 +81,7 @@ def inspect(token: str, *, now: int | None = None) -> TokenReport:
         if claim in payload:
             try:
                 value = int(payload[claim])
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 report.findings.append(Finding(code, f"{claim} is not an integer", "medium"))
             else:
                 if claim == "exp" and value < current:
@@ -93,7 +93,7 @@ def inspect(token: str, *, now: int | None = None) -> TokenReport:
             if int(payload["iat"]) > current + 60:
                 report.findings.append(Finding(
                     "JW012", f"iat={payload['iat']} is in the future (now={current})", "medium"))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             pass
 
     weak_claims = [c for c in ("password", "secret", "api_key", "token") if c in payload]
